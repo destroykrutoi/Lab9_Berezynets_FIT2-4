@@ -82,7 +82,7 @@ public partial class PartEditViewModel : ObservableObject, IQueryReceiver
     public List<string> Validate()
     {
         var errors = new List<string>();
-        if (!Regex.IsMatch(Article.Trim(), @"^[А-ЯҐЄІЇA-Z]{2}-[А-ЯҐЄІЇA-Z]{2}-\d{4}$"))
+        if (!Regex.IsMatch(Article.Trim().ToUpperInvariant(), @"^[А-ЯҐЄІЇA-Z]{2}-[А-ЯҐЄІЇA-Z]{2}-\d{4}$"))
             errors.Add("Інвентарний номер у форматі ЛК-ТЕ-0142");
         if (string.IsNullOrWhiteSpace(Name) || Name.Trim().Length < 3)
             errors.Add("Назва — щонайменше 3 символи");
