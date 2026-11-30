@@ -67,3 +67,8 @@ dotnet tool restore
 dotnet test RailwayErp.Core.Tests --collect:"XPlat Code Coverage" --results-directory ./TestResults
 dotnet tool run reportgenerator -reports:"./TestResults/**/coverage.cobertura.xml" -targetdir:"./CoverageReport" -reporttypes:Html
 ```
+
+## Конвеєр CI
+
+Опис конвеєра GitHub Actions — `ci/ci.yml` (у робочій копії він лежить у `.github/workflows/ci.yml`). Щоб увімкнути запуск на GitHub, файл треба розмістити в `.github/workflows/`: для публікації файлів workflow токену потрібен дозвіл `workflow`.
+

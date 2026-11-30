@@ -1,0 +1,69 @@
+name: ci
+
+on: [push, pull_request]
+
+jobs:
+  test-core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore tools (ReportGenerator)
+        run: dotnet tool restore
+
+      - name: Unit and integration tests with coverage
+        run: >
+          dotnet test RailwayErp.Core.Tests
+          --collect:"XPlat Code Coverage"
+          --results-directory ./TestResults
+          --logger "trx;LogFileName=results.trx"
+          --logger "console;verbosity=normal"
+
+      - name: HTML coverage report
+        run: >
+          dotnet tool run reportgenerator
+          -reports:"./TestResults/**/coverage.cobertura.xml"
+          -targetdir:"./CoverageReport"
+          -reporttypes:"Html;MarkdownSummaryGithub;TextSummary"
+
+      - name: ViewModel coverage >= 60 %
+        run: python3 .github/scripts/check_vm_coverage.py TestResults 60
+
+      - name: Coverage summary
+        run: cat CoverageReport/SummaryGithub.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: |
+            CoverageReport
+            TestResults/**/coverage.cobertura.xml
+            TestResults/**/*.trx
+
+  build-android:
+    runs-on: windows-latest
+    needs: test-core
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Install MAUI Android workload
+        run: dotnet workload install maui-android
+
+      - name: Build Android (Release, APK)
+        run: >
+          dotnet build RailwayErp.App/RailwayErp.App.csproj
+          -f net8.0-android -c Release
+          -p:JavaSdkDirectory="$env:JAVA_HOME_17_X64"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: railwayerp-android-apk
+          path: RailwayErp.App/bin/Release/net8.0-android/**/*-Signed.apk
