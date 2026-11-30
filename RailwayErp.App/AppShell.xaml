@@ -1,0 +1,27 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="RailwayErp.App.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:RailwayErp.App.Views"
+    Shell.FlyoutBehavior="Disabled"
+    Title="RailwayErp.App">
+
+    <!-- екран входу відкривається першим; основні вкладки — лише після автентифікації -->
+    <ShellContent Title="Вхід" Route="login"
+                  ContentTemplate="{DataTemplate views:LoginPage}" />
+
+    <TabBar Route="main">
+        <ShellContent Title="Маршрути" Route="routes"
+                      ContentTemplate="{DataTemplate views:TrainRouteListPage}" />
+        <ShellContent Title="Огляди" Route="inspections"
+                      ContentTemplate="{DataTemplate views:InspectionsPage}" />
+        <ShellContent Title="База даних" Route="database"
+                      ContentTemplate="{DataTemplate views:DatabasePage}" />
+        <ShellContent Title="Логи" Route="log"
+                      ContentTemplate="{DataTemplate views:LogPage}" />
+        <ShellContent Title="Налаштування" Route="settings"
+                      ContentTemplate="{DataTemplate views:SettingsPage}" />
+    </TabBar>
+
+</Shell>

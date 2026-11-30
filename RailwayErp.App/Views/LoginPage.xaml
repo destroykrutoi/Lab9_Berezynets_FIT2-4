@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:RailwayErp.Core.ViewModels;assembly=RailwayErp.Core"
+             x:Class="RailwayErp.App.Views.LoginPage"
+             x:DataType="vm:LoginViewModel"
+             Shell.NavBarIsVisible="False"
+             Title="Вхід">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="32,40" Spacing="10" MaximumWidthRequest="460">
+            <Label Text="RailwayErp" FontSize="28" FontAttributes="Bold" HorizontalOptions="Center" />
+            <Label Text="Вхід до системи керування залізничною компанією" HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center" TextColor="Gray" Margin="0,0,0,16" />
+
+            <Label Text="Логін" />
+            <Entry AutomationId="LoginEntry" Text="{Binding Login}" Placeholder="berezynets.admin" />
+            <Label Text="Пароль" />
+            <Entry AutomationId="PasswordEntry" Text="{Binding Password}" IsPassword="True"
+                   ReturnCommand="{Binding LoginCommand}" />
+
+            <Button AutomationId="LoginButton" Text="Увійти" Command="{Binding LoginCommand}" Margin="0,8,0,0" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" HeightRequest="28" />
+            <Label AutomationId="ErrorLabel" Text="{Binding ErrorMessage}" TextColor="#C62828" />
+            <Label AutomationId="StatusLabel" Text="{Binding StatusMessage}" TextColor="#2E7D32" />
+
+            <!-- альтернативний вхід — лише якщо токен уже збережено в SecureStorage -->
+            <Border IsVisible="{Binding IsBiometricPanelVisible}" Padding="14" StrokeShape="RoundRectangle 8"
+                    Stroke="{AppThemeBinding Light=#D0D0D0, Dark=#505050}" Margin="0,12,0,0">
+                <VerticalStackLayout Spacing="8">
+                    <Label AutomationId="StoredLoginLabel" Text="{Binding StoredLoginText}" FontAttributes="Bold" />
+                    <Button AutomationId="BiometricButton" Text="Увійти через Windows Hello (біометрія)"
+                            Command="{Binding BiometricLoginCommand}" />
+                    <Label AutomationId="BiometricLabel" Text="{Binding BiometricText}" TextColor="Gray" FontSize="13" />
+                    <Button AutomationId="ForgetButton" Text="Забути цей пристрій" Command="{Binding ForgetCommand}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <BoxView HeightRequest="1" Color="#D0D0D0" Margin="0,16,0,4" />
+            <Label Text="Діагностика з'єднання" FontAttributes="Bold" FontSize="13" />
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="Сервер із підміненим сертифікатом (модель MITM)" FontSize="13" VerticalOptions="Center" />
+                <Switch Grid.Column="1" AutomationId="MitmSwitch" IsToggled="{Binding UseMitmServer}" />
+            </Grid>
+            <Label AutomationId="ServerLabel" Text="{Binding ServerText}" TextColor="Gray" FontSize="13" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
