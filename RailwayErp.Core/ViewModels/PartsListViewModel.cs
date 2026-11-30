@@ -147,6 +147,7 @@ public partial class PartsListViewModel : ObservableObject, IQueryReceiver
     {
         _auth.Logout(forgetToken: false);
         Parts.Clear();
+        SyncMessage = string.Empty;
         await _navigation.GoToAsync(Routes.Login);
     }
 

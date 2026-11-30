@@ -21,7 +21,7 @@ public partial class App : Application
     protected override Window CreateWindow(IActivationState? activationState)
     {
         var window = base.CreateWindow(activationState);
-        window.Title = "RailwayErp.App";
+        window.Title = "RailwayErp — склад запчастин";
         window.Width = 560;
         window.Height = 820;
 
