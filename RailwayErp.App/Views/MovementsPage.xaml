@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:RailwayErp.Core.ViewModels;assembly=RailwayErp.Core"
+             xmlns:m="clr-namespace:RailwayErp.Core.Models;assembly=RailwayErp.Core"
+             x:Class="RailwayErp.App.Views.MovementsPage"
+             x:DataType="vm:MovementsViewModel"
+             Title="Рух запчастин">
+
+    <Grid RowDefinitions="Auto,Auto,*" Padding="12" RowSpacing="6">
+        <Picker AutomationId="MovementFilter" ItemsSource="{Binding Filters}" SelectedIndex="{Binding FilterIndex}" />
+        <Label Grid.Row="1" AutomationId="MovementsSummary" Text="{Binding Summary}" FontAttributes="Bold" />
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Rows}" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="m:MovementRow">
+                    <Border Margin="0,3" Padding="10,6" StrokeShape="RoundRectangle 8"
+                            Stroke="{AppThemeBinding Light=#D0D0D0, Dark=#505050}">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding Title}" FontAttributes="Bold" FontSize="13" />
+                                <Label FontSize="12" TextColor="Gray">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding Date, StringFormat='{0:dd.MM.yyyy HH:mm}'}" />
+                                            <Span Text=" · " />
+                                            <Span Text="{Binding Counterparty}" />
+                                            <Span Text=" · " />
+                                            <Span Text="{Binding CreatedBy}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1" Text="{Binding QuantityText}" FontAttributes="Bold" VerticalOptions="Center"
+                                   TextColor="{Binding Kind, Converter={StaticResource MovementColor}}" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

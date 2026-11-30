@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:RailwayErp.Core.ViewModels;assembly=RailwayErp.Core"
+             x:Class="RailwayErp.App.Views.PartEditPage"
+             x:DataType="vm:PartEditViewModel"
+             Title="Позиція складу">
+
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior IsVisible="False" />
+    </Shell.BackButtonBehavior>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="4">
+            <Label AutomationId="EditHeader" Text="{Binding Header}" FontSize="20" FontAttributes="Bold" />
+            <Label AutomationId="DraftInfo" Text="{Binding Info}" TextColor="#1565C0" />
+            <Label Text="Інвентарний номер (ЛК-ТЕ-0142)" />
+            <Entry AutomationId="ArticleEntry" Text="{Binding Article}" IsEnabled="{Binding IsNew}" />
+            <Label Text="Назва" />
+            <Entry AutomationId="PartNameEntry" Text="{Binding Name}" />
+            <Label Text="Категорія" />
+            <Picker AutomationId="EditCategoryPicker" ItemsSource="{Binding Categories}" SelectedItem="{Binding Category}" />
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                <VerticalStackLayout>
+                    <Label Text="Од. виміру" />
+                    <Entry AutomationId="UnitEntry" Text="{Binding Unit}" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="1">
+                    <Label Text="Залишок" />
+                    <Entry AutomationId="QuantityEntry" Text="{Binding Quantity}" Keyboard="Numeric" IsEnabled="{Binding IsNew}" />
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="2">
+                    <Label Text="Мінімум" />
+                    <Entry AutomationId="MinQuantityEntry" Text="{Binding MinQuantity}" Keyboard="Numeric" />
+                </VerticalStackLayout>
+            </Grid>
+            <Label Text="Комірка (стелаж-полиця)" />
+            <Entry AutomationId="CellEntry" Text="{Binding StorageCell}" />
+            <Label Text="Ціна закупівлі, грн (зберігається зашифрованою)" />
+            <Entry AutomationId="PriceEntry" Text="{Binding PurchasePrice}" Keyboard="Numeric" />
+            <Label AutomationId="EditError" Text="{Binding Error}" TextColor="#C62828" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10" Margin="0,6,0,0">
+                <Button AutomationId="SavePartButton" Text="Зберегти" Command="{Binding SaveCommand}" />
+                <Button Grid.Column="1" AutomationId="CancelPartButton" Text="Скасувати" Command="{Binding CancelCommand}" />
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

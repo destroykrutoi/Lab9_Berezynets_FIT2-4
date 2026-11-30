@@ -79,18 +79,6 @@ public interface IPhotoService
     Task<PhotoResult> PickAsync(string fileTag);
 }
 
-public record GeoPoint(double Latitude, double Longitude, double? Accuracy);
-
-public record LocationResult(GeoPoint? Location, string? Error)
-{
-    public bool Success => Location is not null;
-}
-
-public interface IDeviceLocationService
-{
-    Task<LocationResult> GetCurrentAsync(CancellationToken ct = default);
-}
-
 public interface IShakeDetector
 {
     bool IsSupported { get; }
@@ -98,11 +86,6 @@ public interface IShakeDetector
     event EventHandler? Shaken;
     void Start();
     void Stop();
-}
-
-public interface IMapLauncher
-{
-    Task<bool> OpenAsync(double latitude, double longitude, string name);
 }
 
 public interface INetworkService

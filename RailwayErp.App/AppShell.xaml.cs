@@ -1,5 +1,4 @@
-﻿using RailwayErp.App.Services;
-using RailwayErp.App.Views;
+﻿using RailwayErp.App.Views;
 
 namespace RailwayErp.App;
 
@@ -11,11 +10,11 @@ public partial class AppShell : Shell
     {
         InitializeComponent();
         _session = session;
-        Routing.RegisterRoute("routeedit", typeof(RouteEditPage));
-        Routing.RegisterRoute("users", typeof(UsersPage));
-        Routing.RegisterRoute("inspectionedit", typeof(InspectionEditPage));
-        Routing.RegisterRoute("inspectiondetail", typeof(InspectionDetailPage));
-        Routing.RegisterRoute("inspectionmap", typeof(InspectionMapPage));
+        Routing.RegisterRoute(Routes.PartDetail, typeof(PartDetailPage));
+        Routing.RegisterRoute(Routes.PartEdit, typeof(PartEditPage));
+        Routing.RegisterRoute(Routes.Movement, typeof(MovementEditPage));
+        Routing.RegisterRoute(Routes.Inventory, typeof(InventoryPage));
+        Routing.RegisterRoute(Routes.Users, typeof(UsersPage));
     }
 
     // захист навігації: без активної сесії будь-який перехід (зокрема deep link) повертає на екран входу
@@ -27,7 +26,7 @@ public partial class AppShell : Shell
         if (!_session.IsAuthenticated && !target.Contains("login"))
         {
             args.Cancel();
-            Dispatcher.Dispatch(async () => await GoToAsync("//login"));
+            Dispatcher.Dispatch(async () => await GoToAsync(Routes.Login));
         }
     }
 }

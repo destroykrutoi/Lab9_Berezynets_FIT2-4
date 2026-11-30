@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:RailwayErp.Core.ViewModels;assembly=RailwayErp.Core"
+             xmlns:m="clr-namespace:RailwayErp.Core.Models;assembly=RailwayErp.Core"
+             x:Class="RailwayErp.App.Views.PartsListPage"
+             x:DataType="vm:PartsListViewModel"
+             Title="Склад запчастин">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,*" Padding="12" RowSpacing="6">
+        <!-- користувач, роль, мережа -->
+        <Border Padding="10,6" StrokeShape="RoundRectangle 8" Stroke="{AppThemeBinding Light=#D0D0D0, Dark=#505050}">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                <Ellipse WidthRequest="12" HeightRequest="12" VerticalOptions="Center"
+                         Fill="{Binding IsOnline, Converter={StaticResource OnlineColor}}" />
+                <VerticalStackLayout Grid.Column="1">
+                    <Label AutomationId="UserLabel" Text="{Binding UserText}" FontAttributes="Bold" FontSize="13" />
+                    <Label AutomationId="RoleLabel" Text="{Binding RoleText}" FontSize="13" />
+                    <Label AutomationId="NetworkLabel" FontSize="12" TextColor="Gray">
+                        <Label.FormattedText>
+                            <FormattedString>
+                                <Span Text="{Binding NetworkText}" />
+                                <Span Text=" · у черзі: " />
+                                <Span Text="{Binding QueueCount}" />
+                            </FormattedString>
+                        </Label.FormattedText>
+                    </Label>
+                </VerticalStackLayout>
+                <VerticalStackLayout Grid.Column="2" Spacing="4">
+                    <Button AutomationId="LogoutButton" Text="Вийти" Command="{Binding LogoutCommand}" Padding="10,2" />
+                    <Button AutomationId="SyncButton" Text="Синхр." Command="{Binding SyncCommand}" Padding="10,2" />
+                </VerticalStackLayout>
+            </Grid>
+        </Border>
+
+        <!-- пошук і фільтри: TwoWay-прив'язки -->
+        <SearchBar Grid.Row="1" AutomationId="SearchBar" Placeholder="Назва, інвентарний номер або комірка"
+                   Text="{Binding SearchText, Mode=TwoWay}" />
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
+            <Picker AutomationId="CategoryPicker" ItemsSource="{Binding Categories}"
+                    SelectedItem="{Binding SelectedCategory, Mode=TwoWay}" />
+            <Label Grid.Column="1" Text="Дефіцит" VerticalOptions="Center" />
+            <Switch Grid.Column="2" AutomationId="OnlyLowSwitch" IsToggled="{Binding OnlyLow, Mode=TwoWay}" />
+        </Grid>
+
+        <Grid Grid.Row="3" ColumnDefinitions="*,*,*" ColumnSpacing="6">
+            <!-- дії адміністратора приховано для комірника через прив'язку до IsAdmin -->
+            <Button AutomationId="AddPartButton" Text="Нова позиція" Command="{Binding AddCommand}" IsVisible="{Binding IsAdmin}" />
+            <Button Grid.Column="1" AutomationId="InventoryButton" Text="Інвентаризація" Command="{Binding InventoryCommand}" />
+            <Button Grid.Column="2" AutomationId="UsersButton" Text="Користувачі" Command="{Binding OpenUsersCommand}"
+                    IsVisible="{Binding IsAdmin}" BackgroundColor="#6A1B9A" TextColor="White" />
+        </Grid>
+
+        <VerticalStackLayout Grid.Row="4">
+            <Label AutomationId="SummaryLabel" Text="{Binding Summary}" FontSize="13" />
+            <Label AutomationId="SyncMessage" Text="{Binding SyncMessage}" TextColor="Gray" FontSize="12" />
+            <Label AutomationId="ShakeLabel" Text="{Binding ShakeText}" TextColor="Gray" FontSize="12" />
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="5" AutomationId="PartsCollection" ItemsSource="{Binding Parts}" SelectionMode="None">
+            <CollectionView.EmptyView>
+                <Label Text="Нічого не знайдено" TextColor="Gray" HorizontalOptions="Center" Margin="0,20" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="m:SparePart">
+                    <Border Margin="0,3" Padding="10,8" StrokeShape="RoundRectangle 8"
+                            Stroke="{AppThemeBinding Light=#D0D0D0, Dark=#505050}">
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:PartsListViewModel}}, Path=OpenCommand}"
+                                CommandParameter="{Binding .}" />
+                        </Border.GestureRecognizers>
+                        <Grid ColumnDefinitions="6,56,*" ColumnSpacing="8">
+                            <!-- візуальна індикація стану залишку: конвертер StockStatus → колір -->
+                            <BoxView Color="{Binding Status, Converter={StaticResource StockColor}}" CornerRadius="3" />
+                            <Image Grid.Column="1" Source="{Binding PhotoPath}" WidthRequest="56" HeightRequest="48"
+                                   Aspect="AspectFill" IsVisible="{Binding HasPhoto}" />
+                            <VerticalStackLayout Grid.Column="2">
+                                <Label Text="{Binding Name}" FontAttributes="Bold" />
+                                <Label FontSize="13">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding Article}" />
+                                            <Span Text=" · комірка " TextColor="Gray" />
+                                            <Span Text="{Binding StorageCell}" TextColor="Gray" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                                <Label FontSize="13">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding QuantityText}" />
+                                            <Span Text=" — " />
+                                            <Span Text="{Binding StatusText}" TextColor="{Binding Status, Converter={StaticResource StockColor}}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

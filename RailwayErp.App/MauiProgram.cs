@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging;
 using RailwayErp.Core.Repositories;
 using RailwayErp.App.Services;
 using RailwayErp.Core.ViewModels;
@@ -73,52 +73,48 @@ public static class MauiProgram
         builder.Services.AddSingleton<IBiometricService, BiometricService>();
         builder.Services.AddSingleton<AppShell>();
 
-        // локальна БД, репозиторій, шифрування, черга та синхронізація (з лабораторної роботи № 4)
+        // локальна БД, репозиторії складу, шифрування, черга та синхронізація (з лабораторної роботи № 4)
         builder.Services.AddSingleton<AppDatabase>();
         builder.Services.AddSingleton<ICryptoService, AesCryptoService>();
         builder.Services.AddSingleton<ISyncQueue, SyncQueue>();
         builder.Services.AddSingleton<INetworkService, NetworkService>();
         builder.Services.AddSingleton<ISyncService, SyncService>();
-        builder.Services.AddSingleton<ITrainRouteRepository, TrainRouteRepository>();
+        builder.Services.AddSingleton<ISparePartRepository, SparePartRepository>();
+        builder.Services.AddSingleton<IMovementRepository, MovementRepository>();
+        builder.Services.AddSingleton<IDraftStore, DraftStore>();
 
-        // апаратні можливості пристрою (лабораторна робота № 7): API MAUI Essentials через інтерфейси
+        // апаратні можливості за варіантом: камера (фото позиції), акселерометр (струшування), мережа
         builder.Services.AddSingleton<IMediaPicker>(MediaPicker.Default);
-        builder.Services.AddSingleton<IGeolocation>(Geolocation.Default);
         builder.Services.AddSingleton<IAccelerometer>(Accelerometer.Default);
         builder.Services.AddSingleton<IConnectivity>(Connectivity.Current);
-        builder.Services.AddSingleton<IMap>(Microsoft.Maui.ApplicationModel.Map.Default);
         builder.Services.AddSingleton<IPermissionService, PermissionService>();
         builder.Services.AddSingleton<IPhotoService, PhotoService>();
-        builder.Services.AddSingleton<IDeviceLocationService, DeviceLocationService>();
         builder.Services.AddSingleton<IShakeDetector, ShakeDetector>();
-        builder.Services.AddSingleton<IMapLauncher, MapLauncher>();
-        builder.Services.AddSingleton<IInspectionRepository, InspectionRepository>();
 
         // журнал, аналітика, звіти про помилки
         builder.Services.AddSingleton<ILogReaderService, LogReaderService>();
         builder.Services.AddSingleton<IDiagnosticsService, DiagnosticsService>();
 
-        builder.Services.AddTransient<TrainRouteListViewModel>();
-        builder.Services.AddTransient<RouteEditViewModel>();
-        builder.Services.AddTransient<DatabaseViewModel>();
+        // ViewModel і сторінки — Transient: новий екземпляр на кожне відкриття
+        builder.Services.AddTransient<LoginViewModel>();
+        builder.Services.AddTransient<PartsListViewModel>();
+        builder.Services.AddTransient<PartDetailViewModel>();
+        builder.Services.AddTransient<PartEditViewModel>();
+        builder.Services.AddTransient<MovementEditViewModel>();
+        builder.Services.AddTransient<MovementsViewModel>();
+        builder.Services.AddTransient<InventoryViewModel>();
+        builder.Services.AddTransient<UsersViewModel>();
         builder.Services.AddTransient<SettingsViewModel>();
         builder.Services.AddTransient<LogViewModel>();
-        builder.Services.AddTransient<LoginViewModel>();
-        builder.Services.AddTransient<UsersViewModel>();
-        builder.Services.AddTransient<LoginPage>();
-        builder.Services.AddTransient<UsersPage>();
-        builder.Services.AddTransient<InspectionsViewModel>();
-        builder.Services.AddTransient<InspectionEditViewModel>();
-        builder.Services.AddTransient<InspectionDetailViewModel>();
-        builder.Services.AddTransient<InspectionMapViewModel>();
-        builder.Services.AddTransient<InspectionsPage>();
-        builder.Services.AddTransient<InspectionEditPage>();
-        builder.Services.AddTransient<InspectionDetailPage>();
-        builder.Services.AddTransient<InspectionMapPage>();
 
-        builder.Services.AddTransient<TrainRouteListPage>();
-        builder.Services.AddTransient<RouteEditPage>();
-        builder.Services.AddTransient<DatabasePage>();
+        builder.Services.AddTransient<LoginPage>();
+        builder.Services.AddTransient<PartsListPage>();
+        builder.Services.AddTransient<PartDetailPage>();
+        builder.Services.AddTransient<PartEditPage>();
+        builder.Services.AddTransient<MovementEditPage>();
+        builder.Services.AddTransient<MovementsPage>();
+        builder.Services.AddTransient<InventoryPage>();
+        builder.Services.AddTransient<UsersPage>();
         builder.Services.AddTransient<SettingsPage>();
         builder.Services.AddTransient<LogPage>();
 

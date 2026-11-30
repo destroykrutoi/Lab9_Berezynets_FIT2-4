@@ -11,6 +11,9 @@
             </ResourceDictionary.MergedDictionaries>
             <local:InvertBoolConverter x:Key="InvertBool" />
             <local:HexColorConverter x:Key="HexColor" />
+            <local:StockStatusColorConverter x:Key="StockColor" />
+            <local:MovementKindColorConverter x:Key="MovementColor" />
+            <local:OnlineColorConverter x:Key="OnlineColor" />
         </ResourceDictionary>
     </Application.Resources>
 </Application>

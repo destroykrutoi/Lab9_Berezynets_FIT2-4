@@ -5,19 +5,17 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:RailwayErp.App.Views"
     Shell.FlyoutBehavior="Disabled"
-    Title="RailwayErp.App">
+    Title="RailwayErp Склад">
 
-    <!-- екран входу відкривається першим; основні вкладки — лише після автентифікації -->
+    <!-- екран входу відкривається першим; вкладки модуля — лише після автентифікації -->
     <ShellContent Title="Вхід" Route="login"
                   ContentTemplate="{DataTemplate views:LoginPage}" />
 
     <TabBar Route="main">
-        <ShellContent Title="Маршрути" Route="routes"
-                      ContentTemplate="{DataTemplate views:TrainRouteListPage}" />
-        <ShellContent Title="Огляди" Route="inspections"
-                      ContentTemplate="{DataTemplate views:InspectionsPage}" />
-        <ShellContent Title="База даних" Route="database"
-                      ContentTemplate="{DataTemplate views:DatabasePage}" />
+        <ShellContent Title="Склад" Route="parts"
+                      ContentTemplate="{DataTemplate views:PartsListPage}" />
+        <ShellContent Title="Рух" Route="movements"
+                      ContentTemplate="{DataTemplate views:MovementsPage}" />
         <ShellContent Title="Логи" Route="log"
                       ContentTemplate="{DataTemplate views:LogPage}" />
         <ShellContent Title="Налаштування" Route="settings"

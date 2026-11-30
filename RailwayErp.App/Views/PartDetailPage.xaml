@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:RailwayErp.Core.ViewModels;assembly=RailwayErp.Core"
+             xmlns:m="clr-namespace:RailwayErp.Core.Models;assembly=RailwayErp.Core"
+             x:Class="RailwayErp.App.Views.PartDetailPage"
+             x:DataType="vm:PartDetailViewModel"
+             Title="Картка запчастини">
+
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior IsVisible="False" />
+    </Shell.BackButtonBehavior>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="6">
+            <Label AutomationId="DetailTitle" Text="{Binding Title}" FontSize="20" FontAttributes="Bold" />
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                <BoxView WidthRequest="10" Color="{Binding Part.Status, Converter={StaticResource StockColor}}" CornerRadius="3" />
+                <Label Grid.Column="1" AutomationId="DetailStock" FontAttributes="Bold">
+                    <Label.FormattedText>
+                        <FormattedString>
+                            <Span Text="{Binding Part.QuantityText}" />
+                            <Span Text=" — " />
+                            <Span Text="{Binding Part.StatusText}" />
+                        </FormattedString>
+                    </Label.FormattedText>
+                </Label>
+            </Grid>
+            <Label Text="{Binding Part.Category, StringFormat='Категорія: {0}'}" />
+            <Label Text="{Binding Part.StorageCell, StringFormat='Місце зберігання: {0}'}" />
+            <!-- ціна закупівлі (зашифроване поле) — лише адміністратору -->
+            <Label AutomationId="PriceLabel" Text="{Binding Part.PurchasePrice, StringFormat='Ціна закупівлі: {0} грн'}"
+                   IsVisible="{Binding IsAdmin}" TextColor="#6A1B9A" />
+
+            <Image Source="{Binding Part.PhotoPath}" HeightRequest="170" Aspect="AspectFit" IsVisible="{Binding Part.HasPhoto}" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                <Button AutomationId="TakePhotoButton" Text="Фото камерою" Command="{Binding TakePhotoCommand}" />
+                <Button Grid.Column="1" AutomationId="PickPhotoButton" Text="З галереї" Command="{Binding PickPhotoCommand}" />
+            </Grid>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8" Margin="0,6,0,0">
+                <Button AutomationId="ReceiptButton" Text="Надходження" Command="{Binding ReceiptCommand}" BackgroundColor="#2E7D32" TextColor="White" />
+                <Button Grid.Column="1" AutomationId="IssueButton" Text="Видача" Command="{Binding IssueCommand}" BackgroundColor="#E65100" TextColor="White" />
+            </Grid>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8" IsVisible="{Binding IsAdmin}">
+                <Button AutomationId="EditPartButton" Text="Редагувати" Command="{Binding EditCommand}" />
+                <Button Grid.Column="1" AutomationId="DeletePartButton" Text="Видалити" Command="{Binding DeleteCommand}" />
+            </Grid>
+            <Label AutomationId="DetailMessage" Text="{Binding Message}" TextColor="#2E7D32" />
+
+            <Label Text="Історія руху" FontAttributes="Bold" Margin="0,8,0,0" />
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding History}" Spacing="4">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate x:DataType="m:MovementRow">
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout>
+                                <Label Text="{Binding KindText}" FontAttributes="Bold" FontSize="13" />
+                                <Label FontSize="12" TextColor="Gray">
+                                    <Label.FormattedText>
+                                        <FormattedString>
+                                            <Span Text="{Binding Date, StringFormat='{0:dd.MM.yyyy HH:mm}'}" />
+                                            <Span Text=" · " />
+                                            <Span Text="{Binding Counterparty}" />
+                                            <Span Text=" · " />
+                                            <Span Text="{Binding CreatedBy}" />
+                                        </FormattedString>
+                                    </Label.FormattedText>
+                                </Label>
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1" Text="{Binding QuantityText}" FontAttributes="Bold" VerticalOptions="Center" />
+                        </Grid>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <Button AutomationId="DetailBackButton" Text="До списку" Command="{Binding BackCommand}" Margin="0,10,0,0" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

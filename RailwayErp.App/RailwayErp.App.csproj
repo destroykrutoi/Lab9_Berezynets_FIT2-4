@@ -11,8 +11,8 @@
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
 
-		<ApplicationTitle>RailwayErp</ApplicationTitle>
-		<ApplicationId>ua.knteu.railwayerp.lab8</ApplicationId>
+		<ApplicationTitle>RailwayErp Склад</ApplicationTitle>
+		<ApplicationId>ua.knteu.railwayerp.warehouse</ApplicationId>
 		<ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
 		<ApplicationVersion>1</ApplicationVersion>
 

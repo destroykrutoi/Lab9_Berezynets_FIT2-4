@@ -13,10 +13,12 @@ public partial class SettingsViewModel : ObservableObject
     private readonly IDiagnosticsService _diagnostics;
     private readonly ILogger<SettingsViewModel> _logger;
     private readonly ISessionService _session;
+    private readonly INetworkService _network;
 
     public SettingsViewModel(IThemeService theme, IAppStateService state, IDiagnosticsService diagnostics,
-        ISessionService session, ILogger<SettingsViewModel> logger)
+        ISessionService session, INetworkService network, ILogger<SettingsViewModel> logger)
     {
+        _network = network;
         _theme = theme;
         _state = state;
         _diagnostics = diagnostics;
@@ -25,9 +27,24 @@ public partial class SettingsViewModel : ObservableObject
         UpdateText();
     }
 
+    // імітація відсутності мережі: зміни накопичуються в SyncQueue і відправляються після появи з'єднання
+    public bool IsOffline
+    {
+        get => _network.SimulateOffline;
+        set
+        {
+            if (_network.SimulateOffline == value) return;
+            _network.SimulateOffline = value;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(NetworkText));
+        }
+    }
+
+    public string NetworkText => _network.ConnectionText;
+
     public string AccountInfo => _session.Current is { } s
         ? $"Користувач: {s.Login}\nРоль: {Models.RoleNames.ToText(s.Role)}\n" +
-          $"Спосіб входу: {(s.Method == Models.AuthMethod.Biometric ? "біометрія (Windows Hello)" : "логін і пароль")}\n" +
+          $"Спосіб входу: {(s.Method == Models.AuthMethod.Biometric ? "біометрія" : "логін і пароль")}\n" +
           $"Токен дійсний до {s.ExpiresAt.ToLocalTime():HH:mm dd.MM.yyyy}, зберігається в SecureStorage"
         : "Вхід не виконано";
 
@@ -94,6 +111,8 @@ public partial class SettingsViewModel : ObservableObject
         OnPropertyChanged(nameof(SessionInfo));
         OnPropertyChanged(nameof(CrashReportingText));
         OnPropertyChanged(nameof(AccountInfo));
+        OnPropertyChanged(nameof(IsOffline));
+        OnPropertyChanged(nameof(NetworkText));
     }
 
     private void UpdateText() =>

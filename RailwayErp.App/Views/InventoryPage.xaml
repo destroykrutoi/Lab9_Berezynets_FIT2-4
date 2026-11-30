@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:RailwayErp.Core.ViewModels;assembly=RailwayErp.Core"
+             x:Class="RailwayErp.App.Views.InventoryPage"
+             x:DataType="vm:InventoryViewModel"
+             Title="Швидка інвентаризація">
+
+    <Shell.BackButtonBehavior>
+        <BackButtonBehavior IsVisible="False" />
+    </Shell.BackButtonBehavior>
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Padding="12" RowSpacing="6">
+        <Label Text="Фактична кількість на полицях" FontSize="18" FontAttributes="Bold" />
+        <Label Grid.Row="1" AutomationId="InventoryMessage" Text="{Binding Message}">
+            <Label.Triggers>
+                <DataTrigger TargetType="Label" Binding="{Binding IsError}" Value="True">
+                    <Setter Property="TextColor" Value="#C62828" />
+                </DataTrigger>
+            </Label.Triggers>
+        </Label>
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Lines}" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="vm:InventoryLine">
+                    <Grid ColumnDefinitions="*,70,110" ColumnSpacing="8" Padding="0,4">
+                        <VerticalStackLayout VerticalOptions="Center">
+                            <Label Text="{Binding Part.Name}" FontAttributes="Bold" FontSize="13" />
+                            <Label Text="{Binding Part.QuantityText, StringFormat='облік: {0}'}" FontSize="12" TextColor="Gray" />
+                        </VerticalStackLayout>
+                        <Entry Grid.Column="1" Text="{Binding Counted}" Keyboard="Numeric" HorizontalTextAlignment="Center" />
+                        <Label Grid.Column="2" Text="{Binding DifferenceText}" VerticalOptions="Center" FontSize="12">
+                            <Label.Triggers>
+                                <DataTrigger TargetType="Label" Binding="{Binding HasDifference}" Value="True">
+                                    <Setter Property="TextColor" Value="#E65100" />
+                                    <Setter Property="FontAttributes" Value="Bold" />
+                                </DataTrigger>
+                            </Label.Triggers>
+                        </Label>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Grid Grid.Row="3" ColumnDefinitions="*,*" ColumnSpacing="10">
+            <Button AutomationId="ApplyInventoryButton" Text="Оформити розбіжності" Command="{Binding ApplyCommand}" />
+            <Button Grid.Column="1" AutomationId="InventoryBackButton" Text="Назад" Command="{Binding BackCommand}" />
+        </Grid>
+    </Grid>
+</ContentPage>

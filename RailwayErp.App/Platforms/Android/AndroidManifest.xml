@@ -1,30 +1,22 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 	<application android:allowBackup="true" android:icon="@mipmap/appicon" android:roundIcon="@mipmap/appicon_round"
-	             android:supportsRtl="true" android:label="RailwayErp"></application>
+	             android:supportsRtl="true" android:label="RailwayErp Склад"></application>
 
-	<!-- мережа: синхронізація з RailwayErp.StubApi, плитки карти, індикатор з'єднання -->
+	<!-- мережа: синхронізація черги з RailwayErp.StubApi, індикатор з'єднання -->
 	<uses-permission android:name="android.permission.INTERNET" />
 	<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
-	<!-- камера: фотофіксація дефекту вагона -->
+	<!-- камера: фото позиції складу -->
 	<uses-permission android:name="android.permission.CAMERA" />
-	<!-- геолокація: координати місця огляду (точні та приблизні) -->
-	<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-	<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-
-	<!-- камера й GPS не обов'язкові: без них застосунок працює (фото з галереї, акт без координат) -->
 	<uses-feature android:name="android.hardware.camera" android:required="false" />
-	<uses-feature android:name="android.hardware.location.gps" android:required="false" />
+	<!-- акселерометр не потребує дозволу; без нього інвентаризація відкривається кнопкою -->
+	<uses-feature android:name="android.hardware.sensor.accelerometer" android:required="false" />
 
-	<!-- Android 11+: видимість застосунків камери й карт для MediaPicker і Map.OpenAsync -->
+	<!-- Android 11+: видимість застосунку камери для MediaPicker -->
 	<queries>
 		<intent>
 			<action android:name="android.media.action.IMAGE_CAPTURE" />
-		</intent>
-		<intent>
-			<action android:name="android.intent.action.VIEW" />
-			<data android:scheme="geo" />
 		</intent>
 	</queries>
 </manifest>
